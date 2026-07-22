@@ -1,0 +1,748 @@
+/* style.css */
+/* Modern, clean, and interactive styles for Valentine Digital Platform */
+
+/* 1. VARIABEL & RESET */
+:root {
+  --primary-pink: #ff6b8b;
+  --primary-dark-pink: #d94562;
+  --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+  --text-dark: #2d3436;
+  --text-light: #636e72;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --shadow-color: rgba(217, 69, 98, 0.15);
+  --gold: #f1c40f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 2. HERO / LANDING PAGE OVERLAY */
+.hero-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #fff0f3 30%, #ffccd5 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+}
+
+.hero-overlay.hide-overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-content {
+  text-align: center;
+  padding: 2rem;
+  max-width: 500px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.heart-pulse {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  animation: heartBeating 1.2s infinite alternate;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-dark-pink);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Outfit', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-dark-pink) 100%);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.btn-glow {
+  box-shadow: 0 0 15px rgba(255, 107, 139, 0.4);
+  animation: glowPulse 2s infinite;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+}
+
+.btn-success:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(46, 204, 113, 0.2);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff;
+}
+
+/* 3. FLOATING MUSIC PLAYER */
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  padding: 10px 15px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(219, 68, 85, 0.1);
+  z-index: 900;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.hidden-player {
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vinyl-wrapper {
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+}
+
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #333 40%, #000 41%, #000 60%, #222 61%, #000 80%);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 3s linear infinite paused;
+}
+
+.vinyl-disc.playing {
+  animation-play-state: running;
+}
+
+.vinyl-center {
+  width: 12px;
+  height: 12px;
+  background-color: var(--primary-pink);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  margin-right: 15px;
+}
+
+.music-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.music-status {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-pink);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-circle:hover {
+  background-color: var(--primary-dark-pink);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 4. MAIN APP CONTENT */
+.main-content {
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem 1.5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  opacity: 1;
+  transition: opacity 1.5s ease, transform 1s ease;
+}
+
+.hide-main {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+}
+
+/* Glassmorphism Section Card */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px var(--shadow-color);
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--primary-dark-pink);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+/* 5. COUNTDOWN STYLES */
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  min-width: 80px;
+  padding: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.countdown-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-dark-pink);
+}
+
+.countdown-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+.years-counter {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: rgba(255, 107, 139, 0.1);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  display: inline-block;
+  border: 1px solid rgba(255, 107, 139, 0.2);
+}
+
+/* 6. VIRTUAL WAX SEAL ENVELOPE STYLES */
+.envelope-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 380px;
+  margin-top: 1rem;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background: #f7a3b3;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  perspective: 1000px;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+/* Flap (tutup amplop atas) */
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 110px solid #f68e1e; /* Warna flap awal */
+  border-top-color: #f78d9f;
+  transform-origin: top;
+  z-index: 3;
+  transition: transform 0.6s ease 0.3s, z-index 0.2s ease 0.3s;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Kantong Depan Amplop */
+.envelope .pocket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid #ffaec1;
+  border-right: 160px solid #ffaec1;
+  border-bottom: 110px solid #ff9db4;
+  border-top: 110px solid transparent;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  z-index: 4;
+}
+
+/* Segel Lilin (Wax Seal) */
+.wax-seal {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #b32a3f 20%, #8c1626 80%);
+  border-radius: 50%;
+  top: 90px;
+  left: 135px;
+  z-index: 5;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+  cursor: pointer;
+}
+
+.wax-seal:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.seal-inner {
+  color: #fff;
+  font-size: 1.4rem;
+  text-shadow: 0 -1px 1px rgba(0,0,0,0.5);
+  user-select: none;
+}
+
+/* Animasi Segel Pecah */
+.wax-seal.broken {
+  animation: breakSeal 0.6s forwards;
+  pointer-events: none;
+}
+
+/* Surat Cinta (Letter) */
+.letter {
+  position: absolute;
+  bottom: 5px;
+  left: 15px;
+  width: 290px;
+  height: 200px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--primary-dark-pink);
+  margin-bottom: 0.5rem;
+}
+
+.letter-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #2d3436;
+  flex-grow: 1;
+  overflow-y: auto;
+  font-style: italic;
+}
+
+.letter-signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  text-align: right;
+  margin-top: 0.5rem;
+  color: var(--primary-dark-pink);
+  font-weight: bold;
+}
+
+/* Status Amplop Saat Terbuka */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateY(-160px);
+  z-index: 4;
+  height: 260px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 7. LOVE REASONS DECK STYLES */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.reason-card {
+  height: 140px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.reason-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 6px 18px var(--shadow-color);
+  border-radius: 16px;
+}
+
+.reason-card.flipped .reason-card-inner {
+  transform: rotateY(180deg);
+}
+
+.reason-card-front, .reason-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.reason-card-front {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--primary-dark-pink);
+  font-weight: 600;
+}
+
+.mini-envelope-seal {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.reason-card-back {
+  background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-dark-pink) 100%);
+  color: #fff;
+  transform: rotateY(180deg);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* 8. MINI GAME 'WILL YOU BE MY VALENTINE' STYLES */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  animation: heartBeating 1.5s infinite alternate;
+}
+
+.game-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--primary-dark-pink);
+  margin-bottom: 0.5rem;
+}
+
+.game-prompt {
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-bottom: 2.5rem;
+}
+
+/* Buttons Area */
+.game-buttons-area {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+  min-height: 70px;
+}
+
+#btn-yes {
+  position: relative;
+  z-index: 10;
+}
+
+#btn-no {
+  position: relative;
+  z-index: 10;
+  transition: all 0.15s ease;
+}
+
+/* Kelas khusus saat tombol No beralih ke absolute positioning ketika mulai menghindar */
+.evasive {
+  position: absolute !important;
+  z-index: 20 !important;
+}
+
+/* 9. MODAL POP-UP */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.hidden-modal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content {
+  max-width: 420px;
+  width: 90%;
+  padding: 3rem 2rem;
+  animation: modalScaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-heart {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: heartBeating 0.8s infinite alternate;
+}
+
+.modal-title {
+  color: var(--primary-dark-pink);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.modal-message {
+  color: var(--text-dark);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* 10. FOOTER */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  border-top: 1px solid rgba(255, 107, 139, 0.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 11. KEYFRAMES ANIMATIONS */
+@keyframes heartBeating {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 107, 139, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breakSeal {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8) rotate(-15deg); opacity: 0.7; }
+  100% { transform: scale(0) rotate(45deg); opacity: 0; }
+}
+
+@keyframes modalScaleUp {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 12. RESPONSIVENESS */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .countdown-container {
+    gap: 0.8rem;
+  }
+  .countdown-item {
+    min-width: 65px;
+    padding: 0.7rem;
+  }
+  .countdown-number {
+    font-size: 1.8rem;
+  }
+  .countdown-label {
+    font-size: 0.7rem;
+  }
+  .envelope-wrapper {
+    height: 350px;
+  }
+  .envelope {
+    width: 280px;
+    height: 190px;
+  }
+  .envelope .flap {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-top-width: 95px;
+  }
+  .envelope .pocket {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-bottom-width: 95px;
+    border-top-width: 95px;
+  }
+  .wax-seal {
+    left: 115px;
+    top: 75px;
+  }
+  .letter {
+    width: 250px;
+    height: 170px;
+    padding: 1rem;
+  }
+  .envelope.open .letter {
+    transform: translateY(-130px);
+    height: 220px;
+  }
+  .game-buttons-area {
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  #btn-yes, #btn-no {
+    width: 80%;
+  }
+}

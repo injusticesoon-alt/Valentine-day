@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momen Valentine Kita 💖</title>
+  <!-- Google Fonts untuk tampilan premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio Player (Elemen Tersembunyi) -->
+  <!-- Silakan ganti src dengan path file musik lokal kamu di folder assets/kasih-putih.mp3 -->
+  <audio id="bg-music" loop>
+    <source src="assets/kasih-putih.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"> <!-- URL musik cadangan -->
+  </audio>
+
+  <!-- Canvas untuk Efek Konfeti Hati -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. LANDING PAGE / HERO SECTION OVERLAY -->
+  <div id="hero-overlay" class="hero-overlay">
+    <div class="hero-content">
+      <div class="heart-pulse">💖</div>
+      <h1 class="hero-title">Hai Cantik/Ganteng...</h1>
+      <p class="hero-subtitle">Ada sebuah pesan kecil yang kurangkai khusus untukmu di hari kasih sayang ini.</p>
+      <button id="btn-open-gift" class="btn btn-primary btn-glow">Buka Kejutan 💖</button>
+    </div>
+  </div>
+
+  <!-- FLOATING MUSIC PLAYER CONTROLLER -->
+  <div id="music-player" class="music-player hidden-player">
+    <div class="vinyl-wrapper">
+      <div id="vinyl-disc" class="vinyl-disc">
+        <div class="vinyl-center"></div>
+      </div>
+    </div>
+    <div class="music-info">
+      <span class="music-title">Kasih Putih</span>
+      <span class="music-status">Memutar...</span>
+    </div>
+    <button id="btn-play-pause" class="btn-circle">
+      <svg id="icon-pause" class="icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <svg id="icon-play" class="icon hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+
+  <!-- MAIN APP CONTAINER (Akan muncul setelah tombol Buka Kejutan diklik) -->
+  <main id="main-content" class="main-content hide-main">
+    
+    <!-- 2. LOVE COUNTDOWN SECTION -->
+    <section id="countdown-section" class="section glass-card">
+      <h2 class="section-title">Waktu Kebersamaan Kita ⏳</h2>
+      <p class="section-subtitle">Setiap detik berharga bersamamu sejak hari pertama kita jadian:</p>
+      
+      <div class="countdown-container">
+        <div class="countdown-item">
+          <span id="days" class="countdown-number">00</span>
+          <span class="countdown-label">Hari</span>
+        </div>
+        <div class="countdown-item">
+          <span id="hours" class="countdown-number">00</span>
+          <span class="countdown-label">Jam</span>
+        </div>
+        <div class="countdown-item">
+          <span id="minutes" class="countdown-number">00</span>
+          <span class="countdown-label">Menit</span>
+        </div>
+        <div class="countdown-item">
+          <span id="seconds" class="countdown-number">00</span>
+          <span class="countdown-label">Detik</span>
+        </div>
+      </div>
+      
+      <div class="years-counter">
+        Atau sudah selama <span id="total-years">0</span> Tahun Kebersamaan yang Indah! ✨
+      </div>
+    </section>
+
+    <!-- 3. SECRET LOVE LETTER (Wax Seal Envelope) -->
+    <section id="envelope-section" class="section">
+      <h2 class="section-title">Surat Cinta Rahasia 💌</h2>
+      <p class="section-subtitle">Pecahkan segel lilin untuk membaca isi surat ini.</p>
+      
+      <div class="envelope-wrapper">
+        <div id="envelope" class="envelope">
+          <!-- Flap (tutup amplop) -->
+          <div class="flap"></div>
+          <!-- Pocket (wadah surat) -->
+          <div class="pocket"></div>
+          
+          <!-- Wax Seal (Segel Lilin) -->
+          <div id="wax-seal" class="wax-seal">
+            <div class="seal-inner">❤</div>
+          </div>
+          
+          <!-- Letter (Surat Cinta di Dalam) -->
+          <div id="letter" class="letter">
+            <h3 class="letter-title">Untukmu Sayang,</h3>
+            <div id="typing-text" class="letter-body">
+              <!-- Teks ini akan diketik secara otomatis lewat JavaScript -->
+            </div>
+            <p class="letter-signature">Dari seseorang yang selalu mencintaimu,</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOVE REASONS DECK -->
+    <section id="reasons-section" class="section">
+      <h2 class="section-title">Alasan Aku Mencintaimu 🌹</h2>
+      <p class="section-subtitle">Klik setiap amplop kecil di bawah ini untuk melihat alasannya.</p>
+      
+      <div class="reasons-grid">
+        <!-- Kartu 1 -->
+        <div class="reason-card" onclick="revealReason(this)">
+          <div class="reason-card-inner">
+            <div class="reason-card-front">
+              <div class="mini-envelope-seal">💌</div>
+              <span>Alasan Ke-1</span>
+            </div>
+            <div class="reason-card-back">
+              <p>"Senyumanmu selalu berhasil meredakan hari-hari tersulitku dan membuatku merasa tenang."</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Kartu 2 -->
+        <div class="reason-card" onclick="revealReason(this)">
+          <div class="reason-card-inner">
+            <div class="reason-card-front">
+              <div class="mini-envelope-seal">💌</div>
+              <span>Alasan Ke-2</span>
+            </div>
+            <div class="reason-card-back">
+              <p>"Caramu mendengarkan ceritaku, hal-hal kecil maupun besar, selalu membuatku merasa dihargai."</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Kartu 3 -->
+        <div class="reason-card" onclick="revealReason(this)">
+          <div class="reason-card-inner">
+            <div class="reason-card-front">
+              <div class="mini-envelope-seal">💌</div>
+              <span>Alasan Ke-3</span>
+            </div>
+            <div class="reason-card-back">
+              <p>"Kamu selalu sabar membimbingku dan menerima segala kekuranganku tanpa menuntut banyak hal."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 4 -->
+        <div class="reason-card" onclick="revealReason(this)">
+          <div class="reason-card-inner">
+            <div class="reason-card-front">
+              <div class="mini-envelope-seal">💌</div>
+              <span>Alasan Ke-4</span>
+            </div>
+            <div class="reason-card-back">
+              <p>"Kebersamaan denganmu terasa hangat, sederhana, namun merupakan hal paling mewah bagiku."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MINI GAME 'WILL YOU BE MY VALENTINE' -->
+    <section id="game-section" class="section glass-card">
+      <div class="game-container">
+        <div class="game-icon">💝</div>
+        <h2 class="game-title">Will You Be My Valentine?</h2>
+        <p class="game-prompt">Kira-kira... kamu mau gak jadi pendamping Valentine-ku tahun ini?</p>
+        
+        <div class="game-buttons-area" id="buttons-area">
+          <button id="btn-yes" class="btn btn-success btn-glow">Ya, Mau! 🥰</button>
+          <button id="btn-no" class="btn btn-danger">Nggak Mau 😜</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POP-UP RSVP MODAL -->
+  <div id="rsvp-modal" class="modal-overlay hidden-modal">
+    <div class="modal-content glass-card">
+      <div class="modal-heart">💖</div>
+      <h3 class="modal-title">Yeay! Happy Valentine! 🌹</h3>
+      <p id="rsvp-response-message" class="modal-message">Sedang mengirim jawabanmu ke server...</p>
+      <button id="btn-close-modal" class="btn btn-primary">Tutup 💖</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Dibuat dengan seluruh 💖 untukmu | Valentine Digital</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
